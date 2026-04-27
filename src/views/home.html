@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Boundev MCP Server</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+	<main class="max-w-2xl mx-auto px-6 py-16">
+		<header class="mb-10">
+			<p class="text-sm font-semibold tracking-wider uppercase text-indigo-600">Boundev</p>
+			<h1 class="mt-2 text-4xl font-bold">MCP Server</h1>
+			<p class="mt-3 text-lg text-slate-600">
+				A remote Model Context Protocol server running on Cloudflare Workers, with OAuth and
+				Stripe-paid tools wired in. This is the boilerplate — fork it and ship.
+			</p>
+		</header>
+
+		<section class="space-y-4 text-slate-700">
+			<h2 class="text-xl font-semibold text-slate-900">Endpoints</h2>
+			<ul class="space-y-2 text-sm">
+				<li><code class="bg-slate-200 px-2 py-1 rounded">/sse</code> — MCP over Server-Sent Events. Connect AI clients here.</li>
+				<li><code class="bg-slate-200 px-2 py-1 rounded">/authorize</code> — OAuth consent + sign in.</li>
+				<li><code class="bg-slate-200 px-2 py-1 rounded">/webhooks/stripe</code> — Stripe webhook receiver.</li>
+				<li><code class="bg-slate-200 px-2 py-1 rounded">/payment/success</code> — Post-checkout landing page.</li>
+			</ul>
+		</section>
+
+		<footer class="mt-12 text-xs text-slate-500">
+			Built by <a class="text-indigo-600 hover:underline" href="https://github.com/Boundev">Boundev</a>.
+		</footer>
+	</main>
+</body>
+</html>

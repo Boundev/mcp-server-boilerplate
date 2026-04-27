@@ -1,0 +1,31 @@
+// Wrangler config — see https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "boundev-mcp-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The MCP agent runs inside a Durable Object so we get per-user state.
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["BoundevServer"]
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "class_name": "BoundevServer", "name": "MCP_OBJECT" }
+    ]
+  },
+
+  // KV is used by the OAuth provider to persist auth state.
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "your-kv-id" }
+  ],
+
+  "observability": { "enabled": true }
+
+  // Tip: enable smart placement once you're getting traffic from multiple regions:
+  // "placement": { "mode": "smart" },
+}

@@ -1,0 +1,27 @@
+# Copy this file to `.dev.vars` and fill in real values for local dev.
+# `wrangler dev` will load it automatically.
+
+# --- Public URL of your worker. In dev this is the localhost URL Wrangler prints.
+BASE_URL="http://localhost:8787"
+
+# --- Random 32+ char string used to sign the consent cookie.
+# Generate one with: openssl rand -hex 32
+COOKIE_ENCRYPTION_KEY=""
+
+# --- Google OAuth (used by default; swap to GitHub if you prefer)
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+
+# --- Optional: GitHub OAuth
+GITHUB_CLIENT_ID=""
+GITHUB_CLIENT_SECRET=""
+
+# --- Stripe — use test keys until you're ready to ship
+STRIPE_SECRET_KEY=""
+STRIPE_WEBHOOK_SECRET=""
+STRIPE_ONE_TIME_PRICE_ID=""
+STRIPE_SUBSCRIPTION_PRICE_ID=""
+STRIPE_METERED_PRICE_ID=""
+
+# Optional: lock sign-in to a single Google Workspace domain.
+# HOSTED_DOMAIN="yourcompany.com"
